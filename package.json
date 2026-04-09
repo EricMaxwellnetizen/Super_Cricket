@@ -1,0 +1,52 @@
+{
+  "name": "super-over-pc",
+  "version": "1.0.0",
+  "description": "Fast-paced single-over cricket game for PC",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "set NODE_TLS_REJECT_UNAUTHORIZED=0&& electron-builder"
+  },
+  "author": "Super Over Games",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "three": "^0.128.0"
+  },
+  "build": {
+    "appId": "com.superover.cricket",
+    "productName": "Super Over PC",
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "game.js",
+      "renderer.js",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Super Over PC"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Over PC - Cricket Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="mainMenu" class="menu active">
+        <div class="menu-container">
+            <h1>SUPER OVER PC</h1>
+            <p class="subtitle">Fast-paced Single Over Cricket</p>
+            <div class="menu-buttons">
+                <button id="playBtn" class="btn btn-primary">PLAY vs AI</button>
+                <button id="multiplayerBtn" class="btn btn-primary">LOCAL MULTIPLAYER</button>
+                <button id="statsBtn" class="btn btn-secondary">STATS</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="difficultyMenu" class="menu">
+        <div class="menu-container">
+            <h2>SELECT DIFFICULTY</h2>
+            <div class="difficulty-options">
+                <button class="difficulty-btn" data-difficulty="easy">
+                    <div class="diff-name">EASY</div>
+                    <div class="diff-desc">Slower bowls, forgiving timing</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="medium">
+                    <div class="diff-name">MEDIUM</div>
+                    <div class="diff-desc">Balanced gameplay</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <div class="diff-name">HARD</div>
+                    <div class="diff-desc">Fast bowls, precise timing</div>
+                </button>
+            </div>
+            <button id="backBtn" class="btn btn-secondary">BACK</button>
+        </div>
+    </div>
+
+    <div id="gameContainer" class="game-container hidden">
+        <div id="gameCanvas3D"></div>
+        
+        <div class="game-ui">
+            <div class="score-board">
+                <div class="team-score">
+                    <div class="team-name" id="battingTeam">TEAM A</div>
+                    <div class="score" id="battingScore">0/0</div>
+                </div>
+                <div class="match-info">
+                    <div class="ball-info" id="ballInfo">Ball: 1/6</div>
+                    <div class="match-phase" id="phaseInfo">BATTING</div>
+                </div>
+                <div class="team-score">
+                    <div class="team-name" id="bowlingTeam">AI</div>
+                    <div class="score" id="bowlingScore">0/0</div>
+                </div>
+            </div>
+
+            <div class="controls-info" id="controlsInfo">
+                <p id="controlText">Press SPACE to bowl / Click to play shot</p>
+            </div>
+
+            <div id="metaPanel" class="meta-panel"></div>
+            <div id="powerupsPanel" class="powerups-panel"></div>
+            <div id="fieldPrompt" class="field-prompt"></div>
+
+            <div class="shot-indicator" id="shotIndicator"></div>
+
+            <div class="power-bar-container" id="powerBarContainer" style="display:none;">
+                <div class="power-bar" id="powerBar"></div>
+            </div>
+
+            <div id="eventLog" class="event-log"></div>
+        </div>
+    </div>
+
+    <div id="matchEndScreen" class="menu">
+        <div class="menu-container">
+            <div id="matchResult"></div>
+            <div id="matchStats"></div>
+            <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
+            <button id="mainMenuBtn" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+    </div>
+
+    <div id="statsScreen" class="menu">
+        <div class="menu-container">
+            <h2>MATCH STATISTICS</h2>
+            <div id="statsContent" class="stats-content"></div>
+            <button id="backFromStatsBtn" class="btn btn-secondary">BACK</button>
+        </div>
+    </div>
+
+    <script src="node_modules/three/build/three.min.js"></script>
+    <script src="game.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
